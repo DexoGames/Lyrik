@@ -136,8 +136,48 @@
     color: var(--accent);
 }
 
+/* the shared account buttons */
+.account:not([hidden]) {
+    display: flex;
+}
+
+.account button {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--bone-dim);
+    transition: color 0.15s ease;
+}
+
+.account button:hover {
+    color: var(--accent);
+}
+
+/* a chosen username keeps its own capitals */
+.account button[data-in="yes"] {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--bone);
+}
+
+.account img {
+    width: 24px;
+    height: 24px;
+}
+
+/* just the picture, so a long username can't push into the modes */
+@media (max-width: 860px) {
+    .account button span {
+        display: none;
+    }
+}
+
 @media (max-width: 620px) {
     .bar {
+        grid-template-columns: auto 1fr auto;
         padding: 0 8px;
         gap: 4px;
     }
@@ -152,13 +192,18 @@
     }
 
     .link {
-        padding: 7px 7px;
+        padding: 7px 5px;
         font-size: 0.6rem;
         letter-spacing: 0.04em;
     }
 
     .icon {
-        padding: 7px 5px;
+        padding: 7px 4px;
+    }
+
+    /* no room beside the modes, but it's still on the shelf */
+    .homeInside {
+        display: none;
     }
 
     /* keep the way out, drop the half of it that is implied */
@@ -171,5 +216,9 @@
 
     .homeLong {
         display: none;
+    }
+
+    .account button {
+        padding: 0 4px;
     }
 }

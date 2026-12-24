@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
+import { AccountButtons } from "../../account/AccountButtons";
 import type { CatalogueDef } from "../../catalogues/types";
 import { IconHelp, IconStats } from "../../icons";
 import { cx } from "../../lib/cx";
@@ -49,7 +50,7 @@ export function Header({ catalogue, onStats, onHelp }: Props) {
         {/* The rest of the family. Lyrik is its own site, so this is a link
             out, not a route. */}
         <a
-          className={styles.home}
+          className={cx(styles.home, catalogue && styles.homeInside)}
           href="https://www.dexo.games"
           target="_blank"
           rel="noopener noreferrer"
@@ -72,6 +73,7 @@ export function Header({ catalogue, onStats, onHelp }: Props) {
             <IconStats size={18} />
           </button>
         )}
+        <AccountButtons className={styles.account} />
       </div>
     </header>
   );

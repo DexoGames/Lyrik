@@ -101,7 +101,9 @@ function HubRoute({
   onHelp: () => void;
 }) {
   const location = useLocation();
-  const forceHub = Boolean((location.state as { showHub?: boolean } | null)?.showHub);
+  // Sign-in comes back here with a code in the address, and moving on would lose it.
+  const signingIn = /[?&#](code|error)=/.test(location.search + location.hash);
+  const forceHub = signingIn || Boolean((location.state as { showHub?: boolean } | null)?.showHub);
 
   const ready = useMemo(() => CATALOGUES.filter((c) => (lib.sets.get(c.id)?.songs.length ?? 0) > 0), [lib]);
   const last = readLastCatalogue();

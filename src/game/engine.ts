@@ -44,7 +44,8 @@ export type Action =
   | { type: "guess"; songId: string }
   | { type: "skip" }
   | { type: "next" }
-  | { type: "restart" };
+  | { type: "restart" }
+  | { type: "load"; state: GameState };
 
 /**
  * Guesses left in the current round. In a run your remaining lives cap it —
@@ -258,6 +259,9 @@ export function makeReducer(set: SongSet) {
 
       case "restart":
         return startGame(state.mode, set);
+
+      case "load":
+        return action.state;
 
       default:
         return state;

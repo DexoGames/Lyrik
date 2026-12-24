@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CATALOGUES } from "../../catalogues";
 import type { CatalogueDef } from "../../catalogues/types";
-import { readDailyStats, liveDailyStreak, playedToday } from "../../game/stats";
+import { liveDailyStreak, playedToday } from "../../game/stats";
+import { useStats } from "../../game/useStats";
 import type { Library } from "../../game/songs";
 import { MAX_WORDS, MIN_WORDS } from "../../game/scoring";
 import { cx } from "../../lib/cx";
@@ -105,7 +106,7 @@ function CatalogueCard({
   delay: number;
 }) {
   const ready = songs > 0;
-  const daily = readDailyStats(cat.id);
+  const { daily } = useStats(cat.id);
   const streak = liveDailyStreak(daily);
   const done = playedToday(daily);
 

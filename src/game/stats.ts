@@ -1,3 +1,4 @@
+import { docOf, saves, type Day } from "../account/saves";
 import { load, save } from "../lib/storage";
 import { previousYmd, ymd } from "../lib/rng";
 import type { RoundResult } from "./types";
@@ -46,43 +47,75 @@ const EMPTY_DAILY: DailyStats = {
 
 const EMPTY_RUN: RunStats = { runs: 0, bestScore: 0, bestStreak: 0, totalSolved: 0 };
 
-// Records are per catalogue: a Beatles streak has nothing to say about anyone else's.
-const dailyKey = (catalogueId: string) => `stats:daily:${catalogueId}`;
-const runKey = (catalogueId: string) => `stats:run:${catalogueId}`;
+/** Works out the record from each finished daily, on top of any older totals. */
+export function dailyStatsFrom(days: Record<string, Day>, past: DailyStats[] = []): DailyStats {
+  const s: DailyStats = { ...EMPTY_DAILY, dist: { ...EMPTY_DAILY.dist } };
+  for (const p of past) {
+    s.played += p.played;
+    s.totalScore += p.totalScore;
+    s.solved += p.solved;
+    s.rounds += p.rounds;
+    s.bestScore = Math.max(s.bestScore, p.bestScore);
+    s.maxStreak = Math.max(s.maxStreak, p.maxStreak);
+    for (const b of BUCKETS) s.dist[b] += p.dist?.[b] ?? 0;
+    // The streak carries on from whichever device played last.
+    if (p.lastYmd && p.lastYmd >= (s.lastYmd ?? "")) {
+      s.currentStreak = p.lastYmd === s.lastYmd ? Math.max(s.currentStreak, p.currentStreak) : p.currentStreak;
+      s.lastYmd = p.lastYmd;
+    }
+  }
+  for (const day of Object.keys(days).sort()) {
+    const { score, words } = days[day];
+    s.played += 1;
+    s.totalScore += score;
+    s.bestScore = Math.max(s.bestScore, score);
+    s.rounds += words.length;
+    s.solved += words.filter(Boolean).length;
+    for (const n of words) s.dist[n ? (String(n) as Bucket) : "x"] += 1;
+    if (day > (s.lastYmd ?? "")) {
+      s.currentStreak = s.lastYmd === previousYmd(day) ? s.currentStreak + 1 : 1;
+      s.lastYmd = day;
+    }
+    s.maxStreak = Math.max(s.maxStreak, s.currentStreak);
+  }
+  return s;
+}
+
+/* Records are per catalogue: a Beatles streak has nothing to say about anyone else's. */
 
 export function readDailyStats(catalogueId: string): DailyStats {
-  const s = load<DailyStats>(dailyKey(catalogueId), EMPTY_DAILY);
-  // Tolerate a stats blob written by an older build.
-  return { ...EMPTY_DAILY, ...s, dist: { ...EMPTY_DAILY.dist, ...s.dist } };
+  return dailyStatsFrom(
+    saves.get<Day>(docOf(catalogueId)),
+    saves.everyDevice<DailyStats>("past", catalogueId),
+  );
 }
 
 export function readRunStats(catalogueId: string): RunStats {
-  return { ...EMPTY_RUN, ...load<RunStats>(runKey(catalogueId), EMPTY_RUN) };
+  const s = { ...EMPTY_RUN };
+  for (const r of saves.everyDevice<RunStats>("runs", catalogueId)) {
+    s.runs += r.runs;
+    s.bestScore = Math.max(s.bestScore, r.bestScore);
+    s.bestStreak = Math.max(s.bestStreak, r.bestStreak);
+    s.totalSolved += r.totalSolved;
+  }
+  return s;
 }
 
-/** Record a finished daily. Idempotent per day: replaying today won't double-count. */
+export const toDay = (score: number, results: RoundResult[]): Day => ({
+  score,
+  words: results.map((r) => (r.won ? Number(bucketOf(r)) : 0)),
+});
+
+/** Record a finished daily. Replaying today won't double-count. */
 export function recordDaily(
   catalogueId: string,
   dayKey: string,
   score: number,
   results: RoundResult[],
-): DailyStats {
-  const s = readDailyStats(catalogueId);
-  if (s.lastYmd === dayKey) return s;
-
-  s.played += 1;
-  s.currentStreak = s.lastYmd === previousYmd(dayKey) ? s.currentStreak + 1 : 1;
-  s.maxStreak = Math.max(s.maxStreak, s.currentStreak);
-  s.bestScore = Math.max(s.bestScore, score);
-  s.totalScore += score;
-  s.rounds += results.length;
-  s.solved += results.filter((r) => r.won).length;
-  for (const r of results) s.dist[bucketOf(r)] += 1;
-  s.lastYmd = dayKey;
-
-  save(dailyKey(catalogueId), s);
-  emit();
-  return s;
+): void {
+  if (saves.get(docOf(catalogueId))[dayKey]) return;
+  if (saves.everyDevice<DailyStats>("past", catalogueId).some((p) => p.lastYmd === dayKey)) return;
+  saves.put(docOf(catalogueId), dayKey, toDay(score, results));
 }
 
 /** A daily streak survives only while today's or yesterday's puzzle is the last one played. */
@@ -102,15 +135,16 @@ export function recordRun(
   score: number,
   solved: number,
   bestStreak: number,
-): RunStats {
-  const s = readRunStats(catalogueId);
-  s.runs += 1;
-  s.bestScore = Math.max(s.bestScore, score);
-  s.bestStreak = Math.max(s.bestStreak, bestStreak);
-  s.totalSolved += solved;
-  save(runKey(catalogueId), s);
-  emit();
-  return s;
+): void {
+  // This browser's own total. readRunStats adds up the rest.
+  const key = saves.mine(catalogueId);
+  const s: RunStats = saves.get<RunStats>("runs")[key] ?? EMPTY_RUN;
+  saves.put("runs", key, {
+    runs: s.runs + 1,
+    bestScore: Math.max(s.bestScore, score),
+    bestStreak: Math.max(s.bestStreak, bestStreak),
+    totalSolved: s.totalSolved + solved,
+  });
 }
 
 const LAST_CATALOGUE_KEY = "last-catalogue";
@@ -122,18 +156,4 @@ export function readLastCatalogue(): string | null {
 
 export function recordLastCatalogue(catalogueId: string): void {
   save(LAST_CATALOGUE_KEY, catalogueId);
-}
-
-// --- tiny pub/sub so the stats modal stays live without prop drilling ---
-const listeners = new Set<() => void>();
-
-export function subscribeStats(fn: () => void): () => void {
-  listeners.add(fn);
-  return () => {
-    listeners.delete(fn);
-  };
-}
-
-function emit() {
-  listeners.forEach((fn) => fn());
 }

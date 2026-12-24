@@ -11,8 +11,9 @@ Lives at **lyrik.dexo.games**. Built to match the
 repo, build and deploy) so it can change or disappear without touching the main
 site.
 
-React + TypeScript + Vite, fully static, no backend. Scores and streaks live in
-`localStorage`.
+React + TypeScript + Vite, fully static. Scores and streaks live in
+`localStorage`, and in the player's dexo.games account if they sign in, which
+also shows how friends did on the same daily.
 
 ## Structure: catalogues, then modes
 
@@ -214,6 +215,8 @@ src/
     snippet.ts      window selection and growth
     songs.ts        loads songs.json, slices it per catalogue, title search
     stats.ts        per-catalogue streaks, histogram, endless records
+  account/          dexo.games accounts: saves.ts is what gets kept. The dexo-*.js
+                    files are built by the Accounts project, so don't edit them here
   components/       Snippet, GuessInput, Hud, RoundReveal, GameOver, modals
   screens/
     CatalogueHub/   the shelf

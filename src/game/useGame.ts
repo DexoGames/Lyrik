@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import type { SongSet } from "./songs";
 import type { Mode, Song } from "./types";
-import { load, pruneExcept, save } from "../lib/storage";
+import { saves } from "../account/saves";
 import { ymd } from "../lib/rng";
 import { recordDaily, recordRun } from "./stats";
 import {
@@ -12,17 +12,12 @@ import {
   type GameState,
 } from "./engine";
 
-const dailyKey = (catalogueId: string, day: string) => `daily:${catalogueId}:${day}`;
-
-/** A daily in progress survives a refresh; older saves are swept away. */
+/** A daily in progress survives a refresh, and carries on from another device. */
 function restoreDaily(set: SongSet): GameState {
-  const day = ymd();
-  const key = dailyKey(set.id, day);
-  pruneExcept(`daily:${set.id}:`, [key]);
-  const saved = load<GameState | null>(key, null);
+  const { t: _, ...saved } = saves.get<GameState>("today")[set.id] ?? {};
   if (
-    saved &&
-    saved.dayKey === day &&
+    "queue" in saved &&
+    saved.dayKey === ymd() &&
     saved.catalogueId === set.id &&
     saved.queue.every((id) => set.byId.has(id))
   ) {
@@ -51,14 +46,28 @@ export function useGame(mode: Mode, set: SongSet): Game {
     () => (mode === "daily" ? restoreDaily(set) : startGame(mode, set)),
   );
 
-  // Persist an in-progress daily after every move.
+  // Persist an in-progress daily after every move, unless it's been left open past midnight.
+  const current = useRef(state);
+  const recorded = useRef(false); // so it only happens once
+  current.current = state;
   useEffect(() => {
-    if (state.mode !== "daily" || !state.dayKey) return;
-    save(dailyKey(state.catalogueId, state.dayKey), state);
+    if (state.mode !== "daily" || state.dayKey !== ymd()) return;
+    saves.put("today", state.catalogueId, state);
   }, [state]);
 
-  // Record the finished game exactly once.
-  const recorded = useRef(false);
+  // Pick up moves made on another device.
+  useEffect(() => {
+    if (mode !== "daily") return;
+    return saves.onChange(() => {
+      if (current.current.dayKey !== ymd()) return;
+      const saved = restoreDaily(set);
+      if (JSON.stringify(saved) === JSON.stringify(current.current)) return;
+      recorded.current = false;
+      dispatch({ type: "load", state: saved });
+    });
+  }, [mode, set]);
+
+  // Record the finished game.
   useEffect(() => {
     if (state.phase !== "over" || recorded.current) return;
     recorded.current = true;

@@ -4,6 +4,7 @@ import type { CatalogueDef } from "../../catalogues/types";
 import { useStats } from "../../game/useStats";
 import { BUCKETS, liveDailyStreak, type Bucket } from "../../game/stats";
 import { DAILY_MAX } from "../../game/scoring";
+import { SignInPrompt } from "../../account/SignInPrompt";
 import { Modal } from "../Modal/Modal";
 import styles from "./StatsModal.module.css";
 
@@ -81,8 +82,9 @@ export function StatsModal({ open, onClose, catalogue }: Props) {
       </div>
 
       <p className={styles.note}>
-        {catalogue.shortName} only — every catalogue keeps its own record. Stored on this device.
+        {catalogue.shortName} only — every catalogue keeps its own record.
       </p>
+      <SignInPrompt onOpen={onClose} />
     </Modal>
   );
 }

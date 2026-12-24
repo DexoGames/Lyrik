@@ -5,7 +5,8 @@ import type { CatalogueDef } from "../../catalogues/types";
 import { gradeFor } from "../../catalogues/types";
 import type { GameState } from "../../game/engine";
 import { DAILY_MAX } from "../../game/scoring";
-import { bucketOf } from "../../game/stats";
+import { bucketOf, toDay } from "../../game/stats";
+import { FriendsToday } from "../../account/FriendsToday";
 import { buildDailyShare, buildRunShare, shareText } from "../../lib/share";
 import { msUntilNextUtcDay } from "../../lib/rng";
 import { plural } from "../../lib/plural";
@@ -128,6 +129,14 @@ export function GameOver({ state, catalogue, titles, onRestart, onStats }: Props
           </Button>
         )}
       </div>
+
+      {isDaily && state.dayKey && (
+        <FriendsToday
+          catalogueId={catalogue.id}
+          dayKey={state.dayKey}
+          mine={toDay(state.score, state.results)}
+        />
+      )}
 
       <button className={styles.statsLink} onClick={onStats}>
         <IconStats size={13} /> See your {catalogue.shortName} record

@@ -70,6 +70,7 @@ export function Play({ mode, catalogue, set, onStats }: Props) {
     if (state.phase !== "playing") return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (document.querySelector("dialog[open]")) return; // typing in the account panel
       const el = document.activeElement as HTMLElement | null;
       if (el instanceof HTMLInputElement && el.value.length > 0) return;
       e.preventDefault();
