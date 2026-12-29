@@ -33,7 +33,6 @@ export function ModeHub({ catalogue, set }: { catalogue: CatalogueDef; set: Song
                 <m.icon size={24} />
               </span>
               <b>{m.tag}</b>
-              <span className={styles.blurb}>{m.blurb}</span>
               <span className={styles.cta}>{m.cta}</span>
             </Link>
           ))}
