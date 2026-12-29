@@ -61,7 +61,7 @@ export function Snippet({ song, round, locked, onReveal, revealCost }: Props) {
                   <motion.span
                     key={abs}
                     layout
-                    className={cx(styles.word, isSeed ? styles.seed : styles.extra)}
+                    className={cx(styles.word, isSeed && styles.seed)}
                     initial={{ opacity: 0, scale: 0.7, y: 14, filter: "blur(6px)" }}
                     animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
                     exit={{ opacity: 0, scale: 0.8 }}

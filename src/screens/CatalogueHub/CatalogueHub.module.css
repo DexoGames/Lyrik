@@ -83,7 +83,39 @@
 }
 
 .cta { margin-top: auto; font-weight: 800; color: var(--accent); }
-.credits { margin-top: 28px; }
+
+/* three highlighted words on a scrap of lyric sheet */
+.sample {
+    display: inline-flex;
+    gap: 6px;
+    padding: 18px 20px 20px;
+    background: var(--cream);
+    clip-path: var(--wonk-big);
+}
+
+.sample span {
+    padding: 2px 10px 7px;
+    background: var(--accent);
+    clip-path: var(--wonk);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.credits {
+    margin-top: 28px;
+    font-size: 0.88rem;
+    color: var(--bone-faint);
+}
+
+.credits a { color: inherit; }
+
+.off {
+    opacity: 0.5;
+    pointer-events: none;
+}
 
 @media (max-width: 720px) {
     .shelf { grid-template-columns: 1fr; gap: 8px; }

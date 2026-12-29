@@ -28,16 +28,24 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: center;
-    gap: 8px 14px;
+    gap: 6px;
 }
 
+/* every word its own block: the first three in colour, the ones you paid for cream */
 .word {
+    padding: 6px 14px 11px;
+    background: var(--cream);
+    clip-path: var(--wonk);
     font-family: var(--font-display);
     font-size: clamp(2rem, 8.4vw, 3rem);
     line-height: 1.05;
     letter-spacing: -0.03em;
     white-space: nowrap;
+    color: var(--ink);
 }
+
+.word:nth-child(even) { clip-path: var(--wonk-2); }
+.seed { background: var(--accent); }
 
 .edge {
     flex-shrink: 0;
@@ -55,39 +63,6 @@
     background: var(--accent);
     clip-path: var(--wonk-small);
 }
-
-/* 1: a lyric sheet, gone over with a highlighter */
-:global([data-words="1"]) .tape { background: var(--cream); color: var(--ink); }
-:global([data-words="1"]) .edge { color: var(--ink-dim); }
-:global([data-words="1"]) .edgeStop { background: var(--ink); }
-:global([data-words="1"]) .words { gap: 8px 6px; }
-:global([data-words="1"]) .word { padding: 2px 9px 7px; }
-:global([data-words="1"]) .extra { color: var(--ink-dim); }
-:global([data-words="1"]) .seed { position: relative; isolation: isolate; }
-:global([data-words="1"]) .seed::before {
-    content: "";
-    position: absolute;
-    inset: 3px -4px 3px;
-    z-index: -1;
-    background: var(--accent);
-    clip-path: var(--wonk);
-}
-
-/* 2: every word its own block; the ones you paid for are cream */
-:global([data-words="2"]) .words { gap: 6px; }
-:global([data-words="2"]) .word {
-    padding: 6px 14px 11px;
-    background: var(--cream);
-    clip-path: var(--wonk);
-    color: var(--ink);
-}
-:global([data-words="2"]) .word:nth-child(even) { clip-path: var(--wonk-2); }
-:global([data-words="2"]) .seed { background: var(--accent); }
-
-/* 3: pale words with a stroke of marker under them */
-:global([data-words="3"]) .word { padding: 0 4px 3px; }
-:global([data-words="3"]) .seed { background: linear-gradient(var(--accent-deep), var(--accent-deep)) 0 90% / 100% 28% no-repeat; }
-:global([data-words="3"]) .extra { color: var(--bone-dim); }
 
 /* --- reveal buttons --- */
 .reveal {
