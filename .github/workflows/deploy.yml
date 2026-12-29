@@ -37,7 +37,6 @@ jobs:
           key: lyrics-${{ hashFiles('data/catalogue/*.json') }}
 
       - run: npm run songs
-      - run: npm run assets
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@v3

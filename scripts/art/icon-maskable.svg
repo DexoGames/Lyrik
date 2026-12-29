@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Lyrik">
+  <path fill="#f7618f" d="M0 0H100V100H0Z"/>
+  <g transform="translate(14 14) scale(.72)">
+    <path fill="#161211" d="M18 21 46 19V51L38 65H22L31 51H18ZM54 20 82 18V50L74 65H58L67 50H54Z"/>
+    <path fill="#f4e8d6" d="M18 74 82 72V82L18 83Z"/>
+  </g>
+</svg>

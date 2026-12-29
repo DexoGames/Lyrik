@@ -10,8 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "songs": "node scripts/fetch-lyrics.mjs && node scripts/build-songs.mjs",
-    "songs:build": "node scripts/build-songs.mjs",
-    "assets": "node scripts/make-assets.mjs"
+    "songs:build": "node scripts/build-songs.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.11.9",

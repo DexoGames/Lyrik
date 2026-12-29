@@ -190,10 +190,10 @@ or let it be inferred from the filename.
 
 ## Artwork
 
-Icons and the OG card are drawn from scratch by `npm run assets` — no design
-tool, no image library. `scripts/lib/raster.mjs` is a small RGBA canvas with a
-scanline polygon fill, a 5×7 bitmap face and a PNG encoder built on `zlib`.
-Re-run it after changing the palette.
+The app icon is `public/favicon.svg`; the PNG icons beside it are that file at
+each size, and `scripts/art/icon-maskable.svg` is the same mark kept inside
+Android's safe circle. `scripts/art/link-preview.html` is the link preview:
+screenshot it at 1200×630 to remake `public/og-image.png`. The PNGs are committed.
 
 ## Project structure
 
@@ -203,10 +203,9 @@ data/
   raw/              fetched lyric text  (git-ignored)
 scripts/
   lib/clean.mjs     the general-purpose lyric cleaner
-  lib/raster.mjs    zero-dependency PNG drawing
   fetch-lyrics.mjs  catalogue -> data/raw
   build-songs.mjs   data/raw   -> public/data/songs.json
-  make-assets.mjs   icons + OG card
+  art/              sources for the icons and link preview
 src/
   catalogues/       ONE FILE PER CATALOGUE — theme, wording, motif
   game/
