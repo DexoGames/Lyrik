@@ -1,8 +1,8 @@
 import type { SVGProps } from "react";
 
 /**
- * Hand-rolled 24×24 icon set — currentColor, 2px strokes, square joins to match
- * the brutalist borders. No icon library: the CSP allows nothing off-origin.
+ * Hand-rolled 24×24 icon set — currentColor, thick strokes, square joins to match
+ * the heavy headings. No icon library: the CSP allows nothing off-origin.
  */
 type P = SVGProps<SVGSVGElement> & { size?: number };
 
@@ -13,7 +13,7 @@ function base({ size = 16, ...rest }: P) {
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 2,
+    strokeWidth: 2.8,
     strokeLinecap: "square" as const,
     strokeLinejoin: "miter" as const,
     "aria-hidden": true,

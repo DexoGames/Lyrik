@@ -1,0 +1,93 @@
+.main {
+    width: 100%;
+    max-width: calc(820px + var(--gutter) * 2);
+    margin: 0 auto;
+    padding: clamp(22px, 5vh, 46px) var(--gutter) calc(28px + var(--safe-b));
+    text-align: center;
+}
+
+.hero h1 {
+    margin-top: 20px;
+    font-size: clamp(3rem, 11vw, 5rem);
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+}
+
+.hero p {
+    max-width: 54ch;
+    margin: 20px auto 0;
+    color: var(--bone-dim);
+}
+
+.hero button {
+    margin: 12px 0 30px;
+    padding: 7px 18px 9px;
+    background: var(--black-soft-2);
+    clip-path: var(--wonk);
+    border: 0;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.hero button:hover { background: var(--accent); color: var(--ink); }
+
+.shelf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    text-align: left;
+}
+
+.card {
+    display: flex;
+    min-height: 148px;
+    background: var(--black-soft);
+    clip-path: var(--wonk-big);
+    color: var(--bone);
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.card:nth-child(even) { clip-path: var(--wonk-big-2); }
+.card:hover { background: var(--accent-dark); }
+
+.art {
+    flex: 0 0 132px;
+    display: grid;
+    place-items: center;
+    padding: 18px 24px 18px 18px;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    color: var(--ink);
+}
+
+.motif { width: 100%; height: auto; }
+
+.body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px 16px 16px;
+    font-weight: 700;
+    color: var(--bone-dim);
+}
+
+.body b {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2rem;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    margin-bottom: 4px;
+    color: var(--bone);
+}
+
+.cta { margin-top: auto; font-weight: 800; color: var(--accent); }
+.credits { margin-top: 28px; }
+
+@media (max-width: 720px) {
+    .shelf { grid-template-columns: 1fr; gap: 8px; }
+    .card { min-height: 116px; }
+    .art { flex-basis: 104px; padding: 12px 20px 12px 14px; }
+    .body { padding: 14px; }
+}

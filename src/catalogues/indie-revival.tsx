@@ -41,7 +41,7 @@ export const INDIE_REVIVAL: CatalogueDef = {
   theme: {
     // Photocopied-flyer orange, stapled to a lamppost outside the venue.
     className: "theme-indie-revival",
-    themeColor: "#0d0d0d",
+    themeColor: "#161211",
   },
 
   Motif,

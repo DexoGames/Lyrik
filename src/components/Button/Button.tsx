@@ -6,13 +6,13 @@ interface ButtonProps {
   /** Renders an <a> when provided, otherwise a <button>. */
   href?: string;
   onClick?: (e: MouseEvent) => void;
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
+  variant?: "primary" | "outline" | "ghost";
   /**
    * Which colour the button paints in. `accent` follows the catalogue skin;
    * the rest are fixed across every skin, so a shared action (share, endless,
    * practice) keeps one colour whichever artist you are inside.
    */
-  tone?: "accent" | "sky" | "violet" | "teal" | "gold";
+  tone?: "accent" | "violet" | "teal";
   size?: "md" | "lg";
   external?: boolean;
   disabled?: boolean;

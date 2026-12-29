@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useAnimationControls } from "framer-motion";
 import { searchSongs, type SongOption } from "../../game/songs";
 import { cx } from "../../lib/cx";
+import { useKeyboardRoom } from "./useKeyboardRoom";
 import styles from "./GuessInput.module.css";
 
 interface Props {
@@ -34,6 +35,7 @@ export function GuessInput({
   const [hi, setHi] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const controls = useAnimationControls();
+  const keyboard = useKeyboardRoom(inputRef);
 
   const guessedSet = useMemo(() => new Set(guessed), [guessed]);
   const matches = useMemo(() => searchSongs(options, q), [options, q]);
@@ -95,8 +97,14 @@ export function GuessInput({
             setOpen(true);
             setHi(0);
           }}
-          onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 130)}
+          onFocus={() => {
+            setOpen(true);
+            keyboard.enter();
+          }}
+          onBlur={() => {
+            setTimeout(() => setOpen(false), 130);
+            keyboard.leave();
+          }}
           onKeyDown={onKey}
           aria-label="Name the song"
           aria-autocomplete="list"

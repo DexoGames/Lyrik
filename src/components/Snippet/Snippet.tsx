@@ -49,7 +49,7 @@ export function Snippet({ song, round, locked, onReveal, revealCost }: Props) {
 
         <div className={styles.tape}>
           <span className={cx(styles.edge, startEdge && styles.edgeStop)} aria-hidden>
-            {startEdge ? "⟦" : "…"}
+            {!startEdge && "…"}
           </span>
 
           <div className={styles.words}>
@@ -75,7 +75,7 @@ export function Snippet({ song, round, locked, onReveal, revealCost }: Props) {
           </div>
 
           <span className={cx(styles.edge, endEdge && styles.edgeStop)} aria-hidden>
-            {endEdge ? "⟧" : "…"}
+            {!endEdge && "…"}
           </span>
         </div>
 

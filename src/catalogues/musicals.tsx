@@ -38,7 +38,7 @@ export const MUSICALS: CatalogueDef = {
   theme: {
     // House-tab red — velvet, not the accent magenta.
     className: "theme-musicals",
-    themeColor: "#0d0d0d",
+    themeColor: "#161211",
   },
 
   Motif,

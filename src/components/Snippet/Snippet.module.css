@@ -1,15 +1,13 @@
-.board {
-    width: 100%;
-}
+.board { width: 100%; }
 
-/* Desktop: the reveal buttons flank the tape. Mobile: they drop underneath,
+/* Desktop: the reveal buttons flank the words. Mobile: they drop underneath,
    thumb-reachable, without duplicating any DOM. */
 .stage {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "before tape after";
     align-items: stretch;
-    gap: 12px;
+    gap: 6px;
 }
 
 .tape {
@@ -19,27 +17,10 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 168px;
-    padding: 22px 14px;
-    background:
-        repeating-linear-gradient(
-            90deg,
-            rgba(236, 230, 219, 0.028) 0 2px,
-            transparent 2px 6px
-        ),
-        var(--black-soft);
-    border: 2px solid var(--line-strong);
-    overflow: hidden;
-}
-
-/* the lit strip along the top edge, like a highlighted line on a page */
-.tape::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    opacity: 0.65;
+    min-height: 176px;
+    padding: 22px 16px;
+    background: var(--black-soft);
+    clip-path: var(--wonk-big);
 }
 
 .words {
@@ -47,55 +28,66 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: center;
-    gap: 6px 16px;
+    gap: 8px 14px;
 }
 
 .word {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: clamp(1.3rem, 5.4vw, 2.3rem);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 8.4vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     white-space: nowrap;
-}
-
-/* the three you started with, swiped through with a marker */
-.seed {
-    position: relative;
-    color: var(--bone);
-    font-weight: 700;
-}
-
-.seed::after {
-    content: "";
-    position: absolute;
-    left: -5px;
-    right: -5px;
-    bottom: 0.06em;
-    height: 0.42em;
-    background: var(--accent);
-    opacity: 0.28;
-    z-index: -1;
-}
-
-/* words you paid for */
-.extra {
-    color: var(--bone-dim);
-    font-weight: 400;
 }
 
 .edge {
     flex-shrink: 0;
-    font-size: 1.1rem;
+    font-size: 1.4rem;
+    font-weight: 800;
     color: var(--bone-faint);
     user-select: none;
 }
 
-/* a hard bracket instead of an ellipsis: there is genuinely nothing there */
+/* a hard stop instead of an ellipsis: there is genuinely nothing there */
 .edgeStop {
-    color: var(--accent);
-    font-size: 1.5rem;
+    align-self: stretch;
+    width: 7px;
+    margin-block: 18px;
+    background: var(--accent);
+    clip-path: var(--wonk-small);
 }
+
+/* 1: a lyric sheet, gone over with a highlighter */
+:global([data-words="1"]) .tape { background: var(--cream); color: var(--ink); }
+:global([data-words="1"]) .edge { color: var(--ink-dim); }
+:global([data-words="1"]) .edgeStop { background: var(--ink); }
+:global([data-words="1"]) .words { gap: 8px 6px; }
+:global([data-words="1"]) .word { padding: 2px 9px 7px; }
+:global([data-words="1"]) .extra { color: var(--ink-dim); }
+:global([data-words="1"]) .seed { position: relative; isolation: isolate; }
+:global([data-words="1"]) .seed::before {
+    content: "";
+    position: absolute;
+    inset: 3px -4px 3px;
+    z-index: -1;
+    background: var(--accent);
+    clip-path: var(--wonk);
+}
+
+/* 2: every word its own block; the ones you paid for are cream */
+:global([data-words="2"]) .words { gap: 6px; }
+:global([data-words="2"]) .word {
+    padding: 6px 14px 11px;
+    background: var(--cream);
+    clip-path: var(--wonk);
+    color: var(--ink);
+}
+:global([data-words="2"]) .word:nth-child(even) { clip-path: var(--wonk-2); }
+:global([data-words="2"]) .seed { background: var(--accent); }
+
+/* 3: pale words with a stroke of marker under them */
+:global([data-words="3"]) .word { padding: 0 4px 3px; }
+:global([data-words="3"]) .seed { background: linear-gradient(var(--accent-deep), var(--accent-deep)) 0 90% / 100% 28% no-repeat; }
+:global([data-words="3"]) .extra { color: var(--bone-dim); }
 
 /* --- reveal buttons --- */
 .reveal {
@@ -103,73 +95,49 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    width: 92px;
+    width: 100px;
     padding: 14px 8px;
-    background: var(--black-soft);
-    border: 2px solid var(--line-strong);
+    background: var(--black-soft-2);
+    border: 0;
+    clip-path: var(--wonk);
     color: var(--bone);
     cursor: pointer;
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease,
-        transform 0.1s ease;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
-.before {
-    grid-area: before;
+.before { grid-area: before; }
+.after { grid-area: after; }
+
+/* only for a real pointer: on a phone the colour would stay lit after a tap */
+@media (hover: hover) {
+    .reveal:hover:not(:disabled) { background: var(--accent); color: var(--ink); }
+    .reveal:hover:not(:disabled) .revealNote { color: var(--ink); }
 }
 
-.after {
-    grid-area: after;
-}
-
-.reveal:hover:not(:disabled) {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-.reveal:active:not(:disabled) {
-    transform: scale(0.97);
-}
+.reveal:focus-visible { clip-path: none; }
 
 .revealLabel {
-    font-size: 0.6rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.11em;
+    margin-top: 5px;
+    font-weight: 800;
+    line-height: 1.2;
 }
 
 .revealNote {
-    font-size: 0.58rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--bone-faint);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--bone-dim);
 }
 
-.reveal:hover:not(:disabled) .revealNote {
-    color: var(--accent);
-}
-
-.revealOff {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
+.revealOff { cursor: not-allowed; opacity: 0.45; }
 
 /* hitting the end of the song is a fact worth showing, not a greyed-out void */
 .revealEdge {
     opacity: 1;
-    border-style: dashed;
-    border-color: rgba(255, 61, 127, 0.35);
+    background: var(--black-soft);
     color: var(--bone-faint);
-    background: transparent;
 }
 
-.revealEdge .revealNote {
-    color: var(--accent);
-    opacity: 0.8;
-}
+.revealEdge .revealNote { color: var(--accent); }
 
 @media (max-width: 620px) {
     .stage {
@@ -177,31 +145,36 @@
         grid-template-areas:
             "tape tape"
             "before after";
-        gap: 10px;
     }
 
     .tape {
-        min-height: 150px;
-        padding: 18px 10px;
+        min-height: 158px;
+        padding: 16px 10px;
+        gap: 4px;
     }
+
+    .word { font-size: clamp(1.6rem, 7.4vw, 2.6rem); }
 
     .reveal {
         width: 100%;
         flex-direction: row;
         gap: 8px;
-        padding: 13px 10px;
+        min-height: 50px;
+        padding: 8px 14px 9px;
     }
 
-    .after {
-        flex-direction: row-reverse;
-    }
-
-    .revealNote {
-        margin-left: auto;
-    }
+    .revealLabel { margin: 0; }
+    .after { flex-direction: row-reverse; }
+    .revealNote { margin-left: auto; }
 
     .after .revealNote {
         margin-left: 0;
         margin-right: auto;
     }
 }
+
+/* typing on a phone: only the words stay */
+:root[data-guessing] .reveal { display: none; }
+:root[data-guessing] .tape { min-height: 96px; padding-block: 10px; }
+:root[data-guessing] .word { font-size: clamp(1.5rem, 6.6vw, 2.2rem); }
+:root[data-guessing] .words { row-gap: 4px; }

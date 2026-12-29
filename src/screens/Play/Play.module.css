@@ -1,8 +1,8 @@
 .play {
     width: 100%;
-    max-width: var(--maxw);
+    max-width: calc(var(--maxw) + var(--gutter) * 2);
     margin: 0 auto;
-    padding: 20px var(--gutter) calc(40px + var(--safe-b));
+    padding: 22px var(--gutter) calc(40px + var(--safe-b));
 }
 
 .head {
@@ -10,105 +10,87 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
 }
 
 .headLeft {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
     min-width: 0;
 }
 
 .back {
     display: flex;
-    align-self: center;
-    padding: 5px;
-    margin-left: -5px;
+    padding: 8px;
+    margin-left: -8px;
     color: var(--bone-dim);
-    text-decoration: none;
 }
 
-.back:hover {
-    color: var(--accent);
-}
+.back svg { width: 18px; height: 18px; }
+.back:hover { color: var(--accent); }
 
 .mode {
     font-family: var(--font-display);
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    font-size: 1.9rem;
+    letter-spacing: -0.035em;
+    line-height: 1;
     color: var(--accent);
     white-space: nowrap;
 }
 
 .catalogue {
-    padding-left: 10px;
-    border-left: 1px solid var(--line-strong);
-    font-size: 0.6rem;
+    margin: 4px 0 0 4px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--bone-faint);
+    color: var(--bone-dim);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .progress {
-    font-size: 0.62rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--bone-faint);
+    color: var(--bone-dim);
     white-space: nowrap;
 }
 
 .round {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 10px;
 }
 
 .guessRow {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 
-/* Giving up costs you something, so it warms to red rather than the accent —
+/* Giving up costs you something, so it warms to red rather than the accent;
    the accent belongs to the action you actually want to take. */
-.skip {
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-}
-
-.skip:hover {
-    color: var(--bad);
-}
+.skip:hover { color: var(--bad); }
 
 /* spells out what the hearts mean, in the catalogue's own noun */
 .livesNote {
-    margin-top: 14px;
+    margin-top: 10px;
     text-align: center;
-    font-size: 0.58rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
     color: var(--bone-faint);
 }
 
 @media (max-width: 620px) {
-    .play {
-        padding: 14px var(--gutter) calc(28px + var(--safe-b));
-    }
-
-    .round {
-        gap: 13px;
-    }
-
-    .catalogue {
-        display: none;
-    }
+    .play { padding: 12px var(--gutter) calc(28px + var(--safe-b)); }
+    .catalogue { display: none; }
 }
+
+/* Typing on a phone: the page folds up so the words, the box and the list all
+   fit above the keyboard (see useKeyboardRoom). */
+:root[data-guessing] header,
+:root[data-guessing] .head,
+:root[data-guessing] .round > :first-child,
+:root[data-guessing] .livesNote,
+:root[data-guessing] .skip { display: none; }
+
+:root[data-guessing] .play { padding-top: 6px; }
+:root[data-guessing] .round { gap: 4px; }

@@ -51,7 +51,7 @@ export const ABBA: CatalogueDef = {
   theme: {
     // Sweden blue, lit like a mirrorball.
     className: "theme-abba",
-    themeColor: "#0d0d0d",
+    themeColor: "#161211",
   },
 
   Motif,

@@ -1,125 +1,60 @@
 .btn {
-    /* Every variant paints from these three, so a button changes colour by
+    /* Every variant paints from these two, so a button changes colour by
        swapping its tone rather than by growing another variant. */
     --tone: var(--accent);
     --tone-deep: var(--accent-deep);
-    --tone-ink: var(--accent-ink);
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 12px 22px;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    gap: 9px;
+    min-height: 46px;
+    padding: 8px 22px 9px;
+    border: 0;
+    background: var(--black-soft-2);
+    color: var(--bone);
+    font-family: var(--font-text);
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
-    border: 2px solid transparent;
-    background: transparent;
-    transition:
-        background 0.15s ease,
-        color 0.15s ease,
-        border-color 0.15s ease,
-        transform 0.08s ease;
+    clip-path: var(--wonk);
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
-.btn:active {
-    transform: translateY(1px);
-}
+.btn:focus-visible { clip-path: none; }
 
 .lg {
-    padding: 15px 28px;
-    font-size: 0.86rem;
+    min-height: 52px;
+    font-size: 1.1rem;
 }
 
 /* --- tones: the same across every catalogue skin, so a shared action keeps
    its colour whichever artist you are inside. `accent` is the default and is
    the only one that follows the skin. --- */
-.sky {
-    --tone: var(--sky);
-    --tone-deep: var(--sky-deep);
-    --tone-ink: var(--sky-ink);
-}
+.violet { --tone: var(--violet); --tone-deep: var(--violet-deep); }
+.teal { --tone: var(--teal); --tone-deep: var(--teal-deep); }
 
-.violet {
-    --tone: var(--violet);
-    --tone-deep: var(--violet-deep);
-    --tone-ink: var(--violet-ink);
-}
+.primary { background: var(--tone); color: var(--ink); }
+.primary:hover { background: var(--tone-deep); }
 
-.teal {
-    --tone: var(--teal);
-    --tone-deep: var(--teal-deep);
-    --tone-ink: var(--teal-ink);
-}
-
-.gold {
-    --tone: var(--gold);
-    --tone-deep: var(--gold-deep);
-    --tone-ink: var(--gold-ink);
-}
-
-.primary {
-    background: var(--tone);
-    color: var(--tone-ink);
-    border-color: var(--tone);
-}
-
-.primary:hover {
-    background: var(--tone-deep);
-    border-color: var(--tone-deep);
-}
-
-/* Neutral outline — for the quiet action beside a coloured one, where a second
-   hue would just be noise. */
-.secondary {
-    color: var(--bone);
-    border-color: var(--line-strong);
-}
-
-.secondary:hover {
-    background: var(--bone);
-    color: var(--black);
-    border-color: var(--bone);
-}
-
-/* Outline in the tone: as loud as secondary, but it says which action it is. */
-.outline {
-    color: var(--tone);
-    border-color: var(--tone);
-}
-
-.outline:hover {
-    background: var(--tone);
-    color: var(--tone-ink);
-}
+/* As big as primary, but quieter: the tone is only in the words. */
+.outline { color: var(--tone); }
+.outline:hover { background: var(--tone); color: var(--ink); }
 
 .ghost {
+    min-height: 40px;
+    padding: 6px 14px 7px;
+    background: none;
     color: var(--bone-dim);
-    border-color: transparent;
-    padding: 8px 12px;
+    font-size: 0.92rem;
 }
 
-.ghost:hover {
-    color: var(--tone);
-}
-
-.danger {
-    color: var(--bad);
-    border-color: rgba(255, 77, 77, 0.4);
-}
-
-.danger:hover {
-    background: var(--bad);
-    color: var(--bad-ink);
-    border-color: var(--bad);
-}
+.ghost:hover { color: var(--bone); }
 
 .disabled {
-    opacity: 0.35;
+    opacity: 0.4;
     cursor: not-allowed;
     pointer-events: none;
 }

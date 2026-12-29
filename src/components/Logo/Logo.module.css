@@ -1,0 +1,17 @@
+.logo {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--bone);
+}
+
+:global([data-logo="1"]) .logo {
+    padding: 2px 9px 6px;
+    background: var(--accent);
+    clip-path: var(--wonk);
+    color: var(--ink);
+}
+
+:global([data-logo="2"]) .logo { color: var(--accent); }

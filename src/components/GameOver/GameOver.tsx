@@ -47,33 +47,36 @@ export function GameOver({ state, catalogue, titles, onRestart, onStats }: Props
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: "spring", stiffness: 320, damping: 30 }}
     >
-      <span className={styles.kicker}>
-        {catalogue.shortName} · {isDaily ? `Daily #${state.puzzleNo}` : copy.runOver}
-      </span>
+      <div className={styles.top}>
+        <span className={styles.kicker}>
+          {catalogue.shortName} · {isDaily ? `Daily #${state.puzzleNo}` : copy.runOver}
+        </span>
 
-      <motion.div
-        className={styles.score}
-        initial={{ scale: 0.7, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.1, type: "spring", stiffness: 400, damping: 20 }}
-      >
-        {state.score}
-        {isDaily && <em>/{DAILY_MAX}</em>}
-      </motion.div>
+        <motion.div
+          className={styles.score}
+          initial={{ scale: 0.7, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.1, type: "spring", stiffness: 400, damping: 20 }}
+        >
+          {state.score}
+          {isDaily && <em>/{DAILY_MAX}</em>}
+        </motion.div>
 
-      {isDaily ? (
-        <p className={styles.grade}>
-          <b>{g.label}</b> {g.blurb}
-        </p>
-      ) : (
-        <p className={styles.grade}>
-          <b>
-            {solved} song{solved === 1 ? "" : "s"} named
-          </b>
-          best streak {state.bestStreak} · {state.results.length - solved}{" "}
-          {plural(state.results.length - solved, copy.life)} spent
-        </p>
-      )}
+        {isDaily ? (
+          <p className={styles.grade}>
+            <b>{g.label}</b> {g.blurb}
+          </p>
+        ) : (
+          <p className={styles.grade}>
+            <b>
+              {solved} song{solved === 1 ? "" : "s"} named
+            </b>
+            best streak {state.bestStreak} · {state.results.length - solved}{" "}
+            {plural(state.results.length - solved, copy.life)} spent
+          </p>
+        )}
+
+      </div>
 
       <div className={styles.grid}>
         {state.results.map((r, i) => (
@@ -145,7 +148,7 @@ export function GameOver({ state, catalogue, titles, onRestart, onStats }: Props
       {isDaily && <NextPuzzleClock />}
       {!isDaily && (
         <Link className={styles.statsLink} to={`/${catalogue.id}/daily`}>
-          Today&apos;s daily puzzle →
+          Today&apos;s daily puzzle
         </Link>
       )}
     </motion.div>

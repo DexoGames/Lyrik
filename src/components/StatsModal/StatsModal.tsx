@@ -34,7 +34,7 @@ export function StatsModal({ open, onClose, catalogue }: Props) {
   const anyRounds = counts.some((c) => c > 0);
 
   return (
-    <Modal title={`${catalogue.name} — your record`} open={open} onClose={onClose}>
+    <Modal title={`Your ${catalogue.shortName} record`} open={open} onClose={onClose}>
       <h3 className={styles.h}>Daily</h3>
       <div className={styles.row}>
         <Stat n={daily.played} label="Played" />

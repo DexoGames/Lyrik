@@ -3,6 +3,7 @@ import { AccountButtons } from "../../account/AccountButtons";
 import type { CatalogueDef } from "../../catalogues/types";
 import { IconHelp, IconStats } from "../../icons";
 import { cx } from "../../lib/cx";
+import { Logo } from "../Logo/Logo";
 import styles from "./Header.module.css";
 
 const MODES = [
@@ -25,7 +26,7 @@ export function Header({ catalogue, onStats, onHelp }: Props) {
     <header className={styles.bar}>
       <div className={styles.left}>
         <Link to="/" state={{ showHub: true }} className={styles.brand} aria-label="Lyrik home">
-          Lyrik<span className={styles.dot}>.</span>
+          <Logo />
         </Link>
         {catalogue && (
           <Link to={`/${catalogue.id}`} className={styles.catalogue}>
@@ -55,10 +56,7 @@ export function Header({ catalogue, onStats, onHelp }: Props) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          dexo<span className={styles.homeLong}>.games</span>
-          <span className={styles.homeArrow} aria-hidden>
-            ↗
-          </span>
+          Dexo.Games
         </a>
 
         <button className={styles.icon} onClick={onHelp} aria-label="How to play">

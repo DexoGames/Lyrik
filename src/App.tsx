@@ -35,7 +35,7 @@ export function App() {
     root.className = catalogue?.theme.className ?? "";
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", catalogue?.theme.themeColor ?? "#0d0d0d");
+      ?.setAttribute("content", catalogue?.theme.themeColor ?? "#161211");
   }, [catalogue]);
 
   return (

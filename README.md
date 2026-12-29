@@ -104,7 +104,7 @@ export const ARTIST: CatalogueDef = {
   id: "artist-name",              // must match the slug above
   name: "Artist Name",
   shortName: "Artist",
-  theme: { className: "theme-artist", themeColor: "#0d0d0d" },
+  theme: { className: "theme-artist", themeColor: "#161211" },
   Motif,                          // a small inline SVG
   copy: {
     ...DEFAULT_COPY,

@@ -36,7 +36,7 @@ export const BEATLES: CatalogueDef = {
   theme: {
     // Granny Smith apple green.
     className: "theme-beatles",
-    themeColor: "#0d0d0d",
+    themeColor: "#161211",
   },
 
   Motif,
