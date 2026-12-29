@@ -1,34 +1,6 @@
 import type { CatalogueDef } from "./types";
 import { DEFAULT_COPY } from "./types";
-
-/**
- * House tabs, open. A scalloped pelmet, two drapes pinched at the tie-backs,
- * and the boards below — the stage opening is the gap between them, so the
- * shape still reads as a curtain at thumbnail size.
- */
-function Motif({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 96 96"
-      width={96}
-      height={96}
-      aria-hidden
-      focusable="false"
-    >
-      <g fill="currentColor">
-        {/* pelmet, scalloped along its bottom edge */}
-        <path d="M4 7H92V18q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0Z" />
-        {/* left drape: wide at the rail, pinched at the tie, flared at the hem */}
-        <path d="M6 23H36C34 37 22 41 22 52C22 64 32 71 34 84H6Z" />
-        {/* right drape, mirrored */}
-        <path d="M90 23H60C62 37 74 41 74 52C74 64 64 71 62 84H90Z" />
-        {/* the boards */}
-        <path d="M10 87H86V94H10Z" />
-      </g>
-    </svg>
-  );
-}
+import { Musicals as Motif } from "../art";
 
 export const MUSICALS: CatalogueDef = {
   id: "musicals",

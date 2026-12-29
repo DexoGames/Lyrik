@@ -1,37 +1,6 @@
 import type { CatalogueDef } from "./types";
 import { DEFAULT_COPY } from "./types";
-
-/**
- * A plectrum, the shape every one of these bands is holding, with a jagged
- * crack of feedback torn straight through it — the flyer-and-photocopier
- * energy of the scene, not any one band's logo.
- */
-function Motif({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 96 96"
-      width={96}
-      height={96}
-      aria-hidden
-      focusable="false"
-    >
-      <defs>
-        <mask id="indie-revival-motif-crack" maskUnits="userSpaceOnUse">
-          <rect x="0" y="0" width="96" height="96" fill="white" />
-          <path d="M55 14L36 50H49L40 86L68 42H53Z" fill="black" />
-        </mask>
-      </defs>
-      <g fill="currentColor">
-        {/* the pick, cracked by the mask above */}
-        <path
-          d="M48 8C70 8 87 27 87 47C87 68 68 89 48 93C28 89 9 68 9 47C9 27 26 8 48 8Z"
-          mask="url(#indie-revival-motif-crack)"
-        />
-      </g>
-    </svg>
-  );
-}
+import { Indie as Motif } from "../art";
 
 export const INDIE_REVIVAL: CatalogueDef = {
   id: "indie-revival",
