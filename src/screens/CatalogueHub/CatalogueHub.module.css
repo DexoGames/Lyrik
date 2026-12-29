@@ -6,12 +6,25 @@
     text-align: center;
 }
 
+/* the title is set like the three words that open a round */
 .hero h1 {
-    margin-top: 20px;
-    font-size: clamp(3rem, 11vw, 5rem);
-    letter-spacing: -0.045em;
-    line-height: 0.95;
+    display: flex;
+    justify-content: center;
+    gap: clamp(5px, 1.4vw, 9px);
+    margin-top: 8px;
+    font-size: clamp(1.8rem, 9.9vw, 5rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
 }
+
+.hero h1 span {
+    padding: 0.08em 0.24em 0.24em;
+    background: var(--accent);
+    clip-path: var(--wonk);
+    color: var(--ink);
+}
+
+.hero h1 span:nth-child(2) { clip-path: var(--wonk-2); }
 
 .hero p {
     max-width: 54ch;
@@ -83,31 +96,6 @@
 }
 
 .cta { margin-top: auto; font-weight: 800; color: var(--accent); }
-
-/* a round in miniature: three words in colour, an extra one in cream */
-.sample {
-    display: inline-flex;
-    align-items: center;
-    gap: clamp(4px, 1.2vw, 6px);
-    padding: 16px clamp(8px, 2.6vw, 18px) 18px;
-    background: var(--black-soft);
-    clip-path: var(--wonk-big);
-}
-
-.sample span {
-    padding: 4px clamp(6px, 2.1vw, 13px) 9px;
-    background: var(--accent);
-    clip-path: var(--wonk);
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 6.1vw, 2.6rem);
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-}
-
-.sample span:nth-of-type(even) { clip-path: var(--wonk-2); }
-.sample span:nth-of-type(n + 4) { background: var(--cream); }
-.sample i { font-style: normal; font-weight: 800; font-size: 1.3rem; color: var(--bone-faint); }
 
 .credits {
     margin-top: 28px;

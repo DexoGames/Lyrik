@@ -8,23 +8,14 @@ import { MAX_WORDS, MIN_WORDS } from "../../game/scoring";
 import { cx } from "../../lib/cx";
 import styles from "./CatalogueHub.module.css";
 
-/** The hero, laid out like a round: three words, then one you took as a hint.
-    Never a real lyric. */
-const HERO = ["stuck", "in", "your", "head"];
-
 /** The front door. You pick a CATALOGUE; the modes live inside it. */
 export function CatalogueHub({ library, onHelp }: { library: Library; onHelp: () => void }) {
   return (
     <main className={styles.main}>
       <section className={styles.hero}>
-        <div className={styles.sample} aria-hidden>
-          <i>…</i>
-          {HERO.map((w) => (
-            <span key={w}>{w}</span>
-          ))}
-          <i>…</i>
-        </div>
-        <h1>Guess the song</h1>
+        <h1>
+          <span>guess</span> <span>the</span> <span>lyrics</span>
+        </h1>
         <p>
           {MIN_WORDS} words from anywhere in a song, ignoring punctuation and line breaks. Stuck? Take one more from
           before or after, up to {MAX_WORDS}. The fewer you need, the higher you score.
