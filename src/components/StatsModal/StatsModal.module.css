@@ -77,6 +77,7 @@
 .bar[data-bucket="4"] { background: var(--w4); }
 .bar[data-bucket="5"] { background: var(--w5); }
 .bar[data-bucket="6"] { background: var(--w6); }
+.bar[data-bucket="7"] { background: var(--w7); }
 .bar[data-bucket="x"] { background: var(--wx); }
 
 .empty { color: var(--bone-dim); }

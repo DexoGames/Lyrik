@@ -65,18 +65,19 @@ export interface CatalogueDef {
 }
 
 /**
- * Neutral wording every catalogue starts from. A new artist overrides only the
- * lines worth giving a voice to.
+ * Plain wording every catalogue shares. An artist gives a voice to the intro, the
+ * won and lost headlines and the grades; anything a player has to understand
+ * (lives, skipping, the modes) stays plain.
  */
 export const DEFAULT_COPY: CatalogueCopy = {
   tagline: "Name the song from three words.",
   intro: "Three words from anywhere in a song. Name it.",
   life: { one: "life", many: "lives" },
-  skip: "Give up",
-  loading: "Cueing up the tape…",
+  skip: "Skip song",
+  loading: "Loading songs…",
   won: ["Got it"],
   lost: ["Missed"],
-  runOver: "Run over",
+  runOver: "Game over",
   grades: [
     { min: 0.95, label: "Perfect pitch", blurb: "Nothing left on the table." },
     { min: 0.8, label: "In the pocket", blurb: "You barely needed the words." },

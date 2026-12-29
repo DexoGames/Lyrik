@@ -52,7 +52,7 @@ export function Snippet({ song, round, locked, onReveal, revealCost }: Props) {
             {!startEdge && "…"}
           </span>
 
-          <div className={styles.words}>
+          <div className={cx(styles.words, len > 5 && styles.many)}>
             <AnimatePresence initial={false} mode="popLayout">
               {words.map((w, i) => {
                 const abs = start + i;
@@ -116,7 +116,7 @@ function RevealButton({
 
   // Two different dead states, and the difference is information: an edge means
   // you are looking at the very first (or last) words of the song.
-  const note = edge ? (side === "before" ? "song start" : "song end") : maxed ? "maxed" : `−${cost}`;
+  const note = edge ? (side === "before" ? "song start" : "song end") : maxed ? `${MAX_WORDS} max` : `−${cost}`;
 
   return (
     <button

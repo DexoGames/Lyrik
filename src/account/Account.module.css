@@ -103,6 +103,7 @@
 .pips i[data-bucket="4"] { background: var(--w4); }
 .pips i[data-bucket="5"] { background: var(--w5); }
 .pips i[data-bucket="6"] { background: var(--w6); }
+.pips i[data-bucket="7"] { background: var(--w7); }
 .pips i[data-bucket="x"] { background: var(--wx); }
 
 .prompt {

@@ -13,6 +13,7 @@ const BUCKET_LABEL: Record<Bucket, string> = {
   "4": "4 words",
   "5": "5 words",
   "6": "6 words",
+  "7": "7 words",
   x: "missed",
 };
 

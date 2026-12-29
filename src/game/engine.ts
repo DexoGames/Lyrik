@@ -3,7 +3,7 @@ import type { Mode, Round, RoundResult, Song } from "./types";
 import {
   DAILY_ROUNDS,
   MAX_GUESSES,
-  MIN_WORDS,
+  MAX_WORDS,
   RUN_LIVES,
   roundScore,
   toResult,
@@ -63,9 +63,9 @@ function newRound(song: Song, rand: () => number): Round {
   return { songId: song.id, seed, snippet: seed, guesses: [], status: "playing", score: 0 };
 }
 
-/** Songs long enough that a 6-word window always has somewhere to sit. */
+/** Songs long enough to give a full window somewhere to sit. */
 function playable(set: SongSet): Song[] {
-  return set.songs.filter((s) => s.words.length >= MIN_WORDS * 3);
+  return set.songs.filter((s) => s.words.length >= MAX_WORDS * 2);
 }
 
 /**

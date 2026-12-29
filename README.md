@@ -3,7 +3,7 @@
 **Guess the song from three words.** You get a run of three consecutive words
 from somewhere in a song — punctuation stripped, line breaks erased, no telling
 whether the window opened mid-line or straddled two. Name the song. Stuck? Pull
-one more word from *before* or *after* the run you can see, up to six. The fewer
+one more word from *before* or *after* the run you can see, up to seven. The fewer
 words you need, the more it scores.
 
 Lives at **lyrik.dexo.games**. Built to match the
@@ -97,7 +97,8 @@ out. A title left out of the map defaults to a neutral 50.
 **2. The personality.** Add `src/catalogues/<artist>.tsx` exporting a
 `CatalogueDef` — theme class, wording and a motif. Everything is optional except
 the identity: spread `DEFAULT_COPY` and override only the lines worth giving a
-voice to.
+voice to. Leave anything a player has to understand (lives, skipping, the modes)
+plain.
 
 ```tsx
 export const ARTIST: CatalogueDef = {
@@ -109,8 +110,9 @@ export const ARTIST: CatalogueDef = {
   copy: {
     ...DEFAULT_COPY,
     tagline: "…",
-    life: { one: "life", many: "lives" },   // Beatles use "takes"
-    skip: "Give up",
+    intro: "…",
+    won: ["Got it"],
+    lost: ["Missed"],
     grades: [ /* best first; the last must have min: 0 */ ],
   },
 };

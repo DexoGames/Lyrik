@@ -56,9 +56,9 @@ describe("scoring", () => {
   });
 
   it("falls off with every extra word", () => {
-    const ladder = [3, 4, 5, 6].map((n) => roundScore(n, 0));
+    const ladder = [3, 4, 5, 6, 7].map((n) => roundScore(n, 0));
     expect(ladder).toEqual([...ladder].sort((a, b) => b - a));
-    expect(new Set(ladder).size).toBe(4);
+    expect(new Set(ladder).size).toBe(5);
   });
 
   it("discounts for wrong guesses", () => {
@@ -95,7 +95,7 @@ describe("snippet windows", () => {
 });
 
 describe("round flow", () => {
-  it("grows to six words and stops", () => {
+  it("grows to seven words and stops", () => {
     let state = startGame("practice", lib);
     for (let i = 0; i < 10; i++) {
       state = reduce(state, { type: "reveal", side: i % 2 ? "before" : "after" });

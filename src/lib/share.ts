@@ -1,22 +1,23 @@
 import type { CatalogueDef } from "../catalogues/types";
 import type { RoundResult } from "../game/types";
+import { bucketOf, type Bucket } from "../game/stats";
 import { DAILY_MAX } from "../game/scoring";
 
 const SITE = "lyrik.dexo.games";
 
-/** Word count → square. Three words is green; six is scraping home. */
-const SQUARE: Record<string, string> = {
+/** Word count → square. Three words is green; seven is scraping home. */
+const SQUARE: Record<Bucket, string> = {
   "3": "🟩",
   "4": "🟨",
   "5": "🟧",
   "6": "🟥",
+  "7": "🟪",
   x: "⬛",
 };
 
 function cell(r: RoundResult): string {
-  if (!r.won) return `${SQUARE.x}—`;
-  const n = Math.min(Math.max(r.words, 3), 6);
-  return `${SQUARE[String(n)]}${n}`;
+  const b = bucketOf(r);
+  return b === "x" ? `${SQUARE.x}—` : `${SQUARE[b]}${b}`;
 }
 
 /** Spoiler-free result: word counts only, never a title or a lyric. */

@@ -1,6 +1,6 @@
 import { CATALOGUES } from "../catalogues";
 import type { CatalogueDef } from "../catalogues/types";
-import { DAILY_MAX, DAILY_ROUNDS } from "../game/scoring";
+import { DAILY_MAX, DAILY_ROUNDS, MAX_WORDS, MIN_WORDS } from "../game/scoring";
 import { dailyStatsFrom, liveDailyStreak, readDailyStats, type DailyStats } from "../game/stats";
 import type { Friend } from "./dexo-account.js";
 import { docOf, saves, type Day } from "./saves";
@@ -51,7 +51,7 @@ export function toDay(raw: unknown): Day {
     score: Math.min(DAILY_MAX, Math.max(0, Math.round(Number(score)) || 0)),
     words: Array.from({ length: DAILY_ROUNDS }, (_, i) => {
       const n = Number(list[i]);
-      return n >= 3 && n <= 6 ? Math.round(n) : 0;
+      return n >= MIN_WORDS && n <= MAX_WORDS ? Math.round(n) : 0;
     }),
   };
 }

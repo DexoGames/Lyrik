@@ -21,14 +21,8 @@ export const INDIE_REVIVAL: CatalogueDef = {
     intro:
       "Fontaines D.C., Wunderhorse, Inhaler and the rest of the new wave of Irish and UK guitar bands. Joshua Wilcox this is for you pooks x",
 
-    // A bad guess costs a pint, which is what a wasted round out costs.
-    life: { one: "pint", many: "pints" },
-    skip: "Do one",
-    loading: "Feedback building…",
-
-    won: ["Big Shot", "Front row", "Nailed it", "Encore"],
-    lost: ["Flat pint", "Missed the pit", "Not this one"],
-    runOver: "Last orders",
+    won: ["Nailed it", "Got it", "Spot on", "Encore"],
+    lost: ["Missed", "Not this one", "Not quite"],
 
     // The ladder runs from the headline slot down to an empty room.
     grades: [
@@ -37,24 +31,7 @@ export const INDIE_REVIVAL: CatalogueDef = {
       { min: 0.6, label: "Word of Mouth", blurb: "Solid. A reveal here and there" },
       { min: 0.4, label: "Open Mic", blurb: "You got there, eventually" },
       { min: 0.01, label: "Soundcheck", blurb: "Rough night at the venue" },
-      { min: 0, label: "Empty Venue", blurb: "Kinda embarrasing mate" },
+      { min: 0, label: "Empty Venue", blurb: "Kinda embarrassing mate" },
     ],
-
-    modes: {
-      daily: {
-        tag: "5 songs",
-        blurb: "Come back every day and compare with friends!",
-      },
-      run: {
-        tag: "3 pints",
-        blurb: "A never-ending set.",
-      },
-      practice: {
-        tag: "no stakes",
-        blurb: "Tuning up.",
-      },
-    },
-
-    emptyStats: "Nothing played yet. Go name one.",
   },
 };

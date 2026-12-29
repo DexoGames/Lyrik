@@ -72,7 +72,7 @@ export function GameOver({ state, catalogue, titles, onRestart, onStats }: Props
               {solved} song{solved === 1 ? "" : "s"} named
             </b>
             best streak {state.bestStreak} · {state.results.length - solved}{" "}
-            {plural(state.results.length - solved, copy.life)} spent
+            {plural(state.results.length - solved, copy.life)} lost
           </p>
         )}
 

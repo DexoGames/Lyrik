@@ -36,12 +36,13 @@
     --teal: #49c5b6;
     --teal-deep: #33a496;
 
-    /* --- word-count ladder: 3 words is best, 6 is scraping by. Used by the
+    /* --- word-count ladder: 3 words is best, 7 is scraping by. Used by the
        score pips, the stats histogram and the results alike. --- */
     --w3: #6cc276;
     --w4: #c5d15a;
     --w5: #ffc94d;
     --w6: #f59a4c;
+    --w7: #ee7a5c;
     --wx: #7d6f65;
 
     --font-display: "Dexo", "Arial Black", system-ui, sans-serif;

@@ -1,15 +1,16 @@
 import { docOf, saves, type Day } from "../account/saves";
 import { load, save } from "../lib/storage";
 import { previousYmd, ymd } from "../lib/rng";
+import { MAX_WORDS, MIN_WORDS } from "./scoring";
 import type { RoundResult } from "./types";
 
 /** Histogram buckets: how many words it took, or "x" for a round not solved. */
-export type Bucket = "3" | "4" | "5" | "6" | "x";
-export const BUCKETS: Bucket[] = ["3", "4", "5", "6", "x"];
+export type Bucket = "3" | "4" | "5" | "6" | "7" | "x";
+export const BUCKETS: Bucket[] = ["3", "4", "5", "6", "7", "x"];
 
 export function bucketOf(r: RoundResult): Bucket {
   if (!r.won) return "x";
-  return String(Math.min(Math.max(r.words, 3), 6)) as Bucket;
+  return String(Math.min(Math.max(r.words, MIN_WORDS), MAX_WORDS)) as Bucket;
 }
 
 export interface DailyStats {
@@ -42,7 +43,7 @@ const EMPTY_DAILY: DailyStats = {
   solved: 0,
   rounds: 0,
   lastYmd: null,
-  dist: { "3": 0, "4": 0, "5": 0, "6": 0, x: 0 },
+  dist: { "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, x: 0 },
 };
 
 const EMPTY_RUN: RunStats = { runs: 0, bestScore: 0, bestStreak: 0, totalSolved: 0 };

@@ -31,6 +31,7 @@
 .pip[data-bucket="4"] { background: var(--w4); }
 .pip[data-bucket="5"] { background: var(--w5); }
 .pip[data-bucket="6"] { background: var(--w6); }
+.pip[data-bucket="7"] { background: var(--w7); }
 .pip[data-bucket="x"] { background: var(--wx); }
 
 .pipNow:not([data-bucket]) { background: var(--bone); }

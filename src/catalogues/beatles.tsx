@@ -21,14 +21,8 @@ export const BEATLES: CatalogueDef = {
     intro:
       "From lovable mop-tops to jaded rockstars, can you identify lyrics from all eras of The Fab Four??",
 
-    // A bad guess costs you a take, which is what it would have cost them.
-    life: { one: "take", many: "takes" },
-    skip: "Let it be",
-    loading: "Counting in…",
-
-    won: ["Fab", "Toppermost", "Got it", "Spot on"],
-    lost: ["Missed", "Not this one", "Another take"],
-    runOver: "The end",
+    won: ["Fab", "Got it", "Spot on", "Nailed it"],
+    lost: ["Missed", "Not this one", "Not quite"],
 
     // Grades borrow their names from the records. The ladder still reads as a
     // ladder if you have never heard of any of them.
@@ -40,22 +34,5 @@ export const BEATLES: CatalogueDef = {
       { min: 0.01, label: "Act Naturally", blurb: "A sad and lonely score" },
       { min: 0, label: "Misery", blurb: "" },
     ],
-
-    modes: {
-      daily: {
-        tag: "5 songs",
-        blurb: "A different challenge from Yesterday to today.",
-      },
-      run: {
-        tag: "3 takes",
-        blurb: "Get to the bottom and go back to the top of the slide.",
-      },
-      practice: {
-        tag: "no stakes",
-        blurb: "Hone your craft like the good ol' musty days in Hamburg.",
-      },
-    },
-
-    emptyStats: "Nothing played yet. Go name one.",
   },
 };

@@ -1,9 +1,9 @@
 import type { Round, RoundResult } from "./types";
 
-/** A round opens on three words and can grow to six. */
+/** A round opens on three words and can grow to seven. */
 export const MIN_WORDS = 3;
-export const MAX_WORDS = 6;
-/** Reveals available per round: 6 − 3. */
+export const MAX_WORDS = 7;
+/** Reveals available per round: 7 − 3. */
 export const MAX_REVEALS = MAX_WORDS - MIN_WORDS;
 /** Wrong guesses allowed before the round is lost. */
 export const MAX_GUESSES = 3;
@@ -17,7 +17,7 @@ export const RUN_LIVES = 3;
  * Base points by how many words were showing when you got it. The drop from
  * three to four is the steepest on purpose: every reveal should hurt.
  */
-export const WORD_POINTS: Record<number, number> = { 3: 100, 4: 75, 5: 55, 6: 40 };
+export const WORD_POINTS: Record<number, number> = { 3: 100, 4: 75, 5: 55, 6: 40, 7: 30 };
 
 /** Multiplier by how many wrong guesses came first. */
 export const GUESS_MULTIPLIER = [1, 0.7, 0.45];

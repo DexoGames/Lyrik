@@ -82,6 +82,7 @@
 .chip[data-bucket="4"] { background: var(--w4); }
 .chip[data-bucket="5"] { background: var(--w5); }
 .chip[data-bucket="6"] { background: var(--w6); }
+.chip[data-bucket="7"] { background: var(--w7); }
 .chip[data-bucket="x"] { background: var(--wx); }
 
 .song {
