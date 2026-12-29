@@ -8,8 +8,9 @@ import { MAX_WORDS, MIN_WORDS } from "../../game/scoring";
 import { cx } from "../../lib/cx";
 import styles from "./CatalogueHub.module.css";
 
-/** Neutral filler for the hero, never a real lyric. */
-const HERO = ["three", "words", "only"];
+/** The hero, laid out like a round: three words, then one you took as a hint.
+    Never a real lyric. */
+const HERO = ["stuck", "in", "your", "head"];
 
 /** The front door. You pick a CATALOGUE; the modes live inside it. */
 export function CatalogueHub({ library, onHelp }: { library: Library; onHelp: () => void }) {
@@ -17,9 +18,11 @@ export function CatalogueHub({ library, onHelp }: { library: Library; onHelp: ()
     <main className={styles.main}>
       <section className={styles.hero}>
         <div className={styles.sample} aria-hidden>
+          <i>…</i>
           {HERO.map((w) => (
             <span key={w}>{w}</span>
           ))}
+          <i>…</i>
         </div>
         <h1>Guess the song</h1>
         <p>

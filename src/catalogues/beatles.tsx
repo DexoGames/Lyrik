@@ -19,7 +19,7 @@ export const BEATLES: CatalogueDef = {
     ...DEFAULT_COPY,
     tagline: " ",
     intro:
-      "From the lovable mop-tops, to the colourful pioneers, to the jaded rockstars. The Beatles are arguably the band with the biggest range in such a short time. Can you identify lyrics from all eras of The Fab Four??",
+      "From lovable mop-tops to jaded rockstars, can you identify lyrics from all eras of The Fab Four??",
 
     // A bad guess costs you a take, which is what it would have cost them.
     life: { one: "take", many: "takes" },

@@ -151,5 +151,5 @@
 /* typing on a phone: only the words stay */
 :root[data-guessing] .reveal { display: none; }
 :root[data-guessing] .tape { min-height: 96px; padding-block: 10px; }
-:root[data-guessing] .word { font-size: clamp(1.5rem, 6.6vw, 2.2rem); }
+:root[data-guessing] .word { padding: 3px 12px 7px; font-size: clamp(1.4rem, 6.2vw, 2.2rem); }
 :root[data-guessing] .words { row-gap: 4px; }
