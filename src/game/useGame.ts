@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import type { SongSet } from "./songs";
 import type { Mode, Song } from "./types";
-import { saves } from "../account/saves";
+import { count } from "../account/dexo-count.js";
+import { docOf, saves } from "../account/saves";
 import { ymd } from "../lib/rng";
 import { recordDaily, recordRun } from "./stats";
 import {
@@ -27,6 +28,9 @@ function restoreDaily(set: SongSet): GameState {
   return startGame("daily", set);
 }
 
+const untouched = ({ results, round }: GameState) =>
+  !results.length && !round?.guesses.length && round?.snippet.len === round?.seed.len;
+
 export interface Game {
   state: GameState;
   song: Song | null;
@@ -49,6 +53,7 @@ export function useGame(mode: Mode, set: SongSet): Game {
   // Persist an in-progress daily after every move, unless it's been left open past midnight.
   const current = useRef(state);
   const recorded = useRef(false); // so it only happens once
+  const moved = useRef(false); // whether they've done anything yet on this visit
   current.current = state;
   useEffect(() => {
     if (state.mode !== "daily" || state.dayKey !== ymd()) return;
@@ -72,6 +77,7 @@ export function useGame(mode: Mode, set: SongSet): Game {
     if (state.phase !== "over" || recorded.current) return;
     recorded.current = true;
     const { results, score, solved } = summarise(state);
+    if (moved.current) count("finish", docOf(state.catalogueId), state.mode, solved);
     if (state.mode === "daily" && state.dayKey) {
       recordDaily(state.catalogueId, state.dayKey, score, results);
     } else if (state.mode === "run") {
@@ -81,15 +87,18 @@ export function useGame(mode: Mode, set: SongSet): Game {
 
   const song = state.round ? (set.byId.get(state.round.songId) ?? null) : null;
 
-  const reveal = useCallback(
-    (side: "before" | "after") => dispatch({ type: "reveal", side }),
-    [],
-  );
-  const guess = useCallback((songId: string) => dispatch({ type: "guess", songId }), []);
-  const skip = useCallback(() => dispatch({ type: "skip" }), []);
-  const next = useCallback(() => dispatch({ type: "next" }), []);
+  const move = useCallback((a: Action) => {
+    if (!moved.current) count(untouched(current.current) ? "start" : "continue", docOf(set.id), mode);
+    moved.current = true;
+    dispatch(a);
+  }, [mode, set]);
+  const reveal = useCallback((side: "before" | "after") => move({ type: "reveal", side }), [move]);
+  const guess = useCallback((songId: string) => move({ type: "guess", songId }), [move]);
+  const skip = useCallback(() => move({ type: "skip" }), [move]);
+  const next = useCallback(() => move({ type: "next" }), [move]);
   const restart = useCallback(() => {
     recorded.current = false;
+    moved.current = false;
     dispatch({ type: "restart" });
   }, []);
 
