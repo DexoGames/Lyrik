@@ -12,6 +12,7 @@ import { HowToPlay } from "./components/HowToPlay/HowToPlay";
 import { CatalogueHub } from "./screens/CatalogueHub/CatalogueHub";
 import { ModeHub } from "./screens/ModeHub/ModeHub";
 import { Play } from "./screens/Play/Play";
+import { titleFor } from "./data/pages";
 import { load, save } from "./lib/storage";
 import styles from "./App.module.css";
 
@@ -22,6 +23,11 @@ export function App() {
   const [help, setHelp] = useState(() => !load("seen-help", false));
   // Set by whichever catalogue route is mounted, so the chrome can follow it.
   const [catalogue, setCatalogue] = useState<CatalogueDef | null>(null);
+
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = titleFor(pathname);
+  }, [pathname]);
 
   const closeHelp = useCallback(() => {
     setHelp(false);

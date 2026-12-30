@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CATALOGUES, findCatalogue } from "./index";
+import { SEARCH } from "../data/pages";
 import { DEFAULT_COPY, gradeFor, pickLine } from "./types";
 
 /**
@@ -15,6 +16,10 @@ describe("catalogue registry", () => {
     const ids = CATALOGUES.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/);
+  });
+
+  it("has a page for search engines for every catalogue", () => {
+    expect(Object.keys(SEARCH).sort()).toEqual(CATALOGUES.map((c) => c.id).sort());
   });
 
   it("looks catalogues up by id, and refuses unknown ones", () => {

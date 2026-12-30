@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="Guess the song from three words with no line breaks or punctuation.">
+    <meta name="description" content="Guess the song from three words of its lyrics. A free daily music game with The Beatles, ABBA, musicals and indie, plus endless and practice modes.">
     <title>Lyrik | Guess the Song from Three Words</title>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -24,7 +24,7 @@
     <meta property="og:site_name" content="Lyrik">
     <meta property="og:url" content="https://lyrik.dexo.games/">
     <meta property="og:title" content="Lyrik | Guess the Song from Three Words">
-    <meta property="og:description" content="Guess the song from three words with no line breaks or punctuation.">
+    <meta property="og:description" content="Guess the song from three words of its lyrics. A free daily music game with The Beatles, ABBA, musicals and indie, plus endless and practice modes.">
     <meta property="og:image" content="https://lyrik.dexo.games/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -32,8 +32,51 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lyrik | Guess the Song from Three Words">
-    <meta name="twitter:description" content="Guess the song from three words with no line breaks or punctuation.">
+    <meta name="twitter:description" content="Guess the song from three words of its lyrics. A free daily music game with The Beatles, ABBA, musicals and indie, plus endless and practice modes.">
     <meta name="twitter:image" content="https://lyrik.dexo.games/og-image.png">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Lyrik",
+            "url": "https://lyrik.dexo.games/"
+          },
+          {
+            "@type": [
+              "VideoGame",
+              "WebApplication"
+            ],
+            "name": "Lyrik",
+            "url": "https://lyrik.dexo.games/",
+            "description": "Guess the song from three words of its lyrics. A free daily music game with The Beatles, ABBA, musicals and indie, plus endless and practice modes.",
+            "image": "https://lyrik.dexo.games/og-image.png",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "GBP"
+            },
+            "genre": [
+              "Music",
+              "Trivia"
+            ],
+            "author": {
+              "@type": "Person",
+              "@id": "https://dexo.games/#dexter",
+              "name": "Dexter Smith",
+              "url": "https://dexo.games/"
+            },
+            "gamePlatform": "Web browser"
+          }
+        ]
+      }
+    </script>
 
     <link rel="preload" href="/fonts/dexo-900.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/nunito-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +84,11 @@
 </head>
 <body>
     <div id="root"></div>
-    <noscript>Lyrik is a JavaScript game — please enable JavaScript to play.</noscript>
+    <noscript>
+        <h1>Lyrik</h1>
+        <p>Guess the song from three words of its lyrics. A free daily music game with The Beatles, ABBA, musicals and indie, plus endless and practice modes.</p>
+        <p>Turn on JavaScript to play. More games at <a href="https://dexo.games/">dexo.games</a>.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

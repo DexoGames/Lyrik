@@ -52,7 +52,7 @@ export function Header({ catalogue, onStats, onHelp }: Props) {
             out, not a route. */}
         <a
           className={cx(styles.home, catalogue && styles.homeInside)}
-          href="https://www.dexo.games"
+          href="https://dexo.games"
           target="_blank"
           rel="noopener noreferrer"
         >
