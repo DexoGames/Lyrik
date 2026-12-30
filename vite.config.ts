@@ -13,7 +13,7 @@ const CSP =
   "style-src 'self' 'unsafe-inline'; " +
   "font-src 'self'; " +
   "img-src 'self' data:; " +
-  `connect-src 'self' ${accountsUrl}; ` +
+  `connect-src 'self' https://dexo.games ${accountsUrl}; ` +
   "base-uri 'self'; " +
   "form-action 'none'; " +
   "frame-ancestors 'none';";
