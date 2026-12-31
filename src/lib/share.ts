@@ -2,8 +2,11 @@ import type { CatalogueDef } from "../catalogues/types";
 import type { RoundResult } from "../game/types";
 import { bucketOf, type Bucket } from "../game/stats";
 import { DAILY_MAX } from "../game/scoring";
+import { SHARE, endlessPath, lyrikPath } from "../account/dexo-results.js";
 
-const SITE = "lyrik.dexo.games";
+/** A link that shows the result wherever it's pasted. */
+const link = (path: string | null, catalogue: CatalogueDef) =>
+  path ? `${SHARE}/${path}` : `https://lyrik.dexo.games/${catalogue.id}`;
 
 /** Word count → square. Three words is green; seven is scraping home. */
 const SQUARE: Record<Bucket, string> = {
@@ -28,10 +31,12 @@ export function buildDailyShare(
   results: RoundResult[],
 ): string {
   const grid = results.map(cell).join(" ");
+  const songs = results.map((r) => (r.won ? { words: r.words, wrong: r.wrongGuesses } : null));
+  const path = lyrikPath({ catalogue: catalogue.id, puzzle: puzzleNo, score, songs });
   return (
     `Lyrik · ${catalogue.name} #${puzzleNo} - ${score}/${DAILY_MAX}\n` +
     `${grid}\n` +
-    `https://${SITE}/${catalogue.id}`
+    link(path, catalogue)
   );
 }
 
@@ -44,7 +49,7 @@ export function buildRunShare(
   return (
     `Lyrik · ${catalogue.name} - endless\n` +
     `${solved} song${solved === 1 ? "" : "s"} · ${score} pts · best streak ${bestStreak}\n` +
-    `https://${SITE}/${catalogue.id}`
+    link(endlessPath({ catalogue: catalogue.id, solved, score, streak: bestStreak }), catalogue)
   );
 }
 

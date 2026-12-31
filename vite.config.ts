@@ -51,7 +51,7 @@ function pageFiles(): Plugin {
         mkdirSync(dirname(resolve(dist, file)), { recursive: true });
         writeFileSync(resolve(dist, file), page);
       };
-      for (const { path, title, description, canonical } of PAGES) {
+      for (const { path, title, description, canonical, image, alt } of PAGES) {
         const url = SITE + canonical;
         let page = swap(html, /(<title>)[^<]*/, title);
         page = swap(page, /(<link rel="canonical" href=")[^"]*/, url);
@@ -60,6 +60,9 @@ function pageFiles(): Plugin {
           page = swap(page, new RegExp(`(<meta ${tag}" content=")[^"]*`), description);
         for (const tag of ["property=\"og:title", "name=\"twitter:title"])
           page = swap(page, new RegExp(`(<meta ${tag}" content=")[^"]*`), title);
+        for (const tag of ["property=\"og:image", "name=\"twitter:image"])
+          page = swap(page, new RegExp(`(<meta ${tag}" content=")[^"]*`), SITE + image);
+        page = swap(page, /(<meta property="og:image:alt" content=")[^"]*/, alt);
         page = page.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
         page = swap(page, /(<noscript>\s*<h1>)[^<]*/, title);
         page = swap(page, /(<noscript>\s*<h1>[^<]*<\/h1>\s*<p>)[^<]*/, description);

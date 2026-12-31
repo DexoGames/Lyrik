@@ -25,6 +25,9 @@ interface Page {
   path: string;
   title: string;
   description: string;
+  /** Its link preview, drawn by Accounts/share/previews. */
+  image: string;
+  alt: string;
   /** The page search engines should show. Endless and practice point at their catalogue. */
   canonical: string;
 }
@@ -32,11 +35,12 @@ interface Page {
 /** Every page besides the shelf. The build writes a real HTML file for each. */
 export const PAGES: Page[] = Object.entries(SEARCH).flatMap(([id, { name, description }]) => {
   const home = `/${id}`;
+  const picture = { image: `/og-${id}.png`, alt: `Lyrik: guess the lyrics, ${name}` };
   return [
-    { path: home, title: `${name} Lyrics Game | Lyrik`, description: `${description} Free daily, endless and practice modes.`, canonical: home },
-    { path: `${home}/daily`, title: `Daily ${name} Lyrics Game | Lyrik`, description: `${description} Five new songs every day, the same for everyone.`, canonical: `${home}/daily` },
-    { path: `${home}/run`, title: `Endless ${name} Lyrics Game | Lyrik`, description, canonical: home },
-    { path: `${home}/practice`, title: `${name} Lyrics Practice | Lyrik`, description, canonical: home },
+    { path: home, title: `${name} Lyrics Game | Lyrik`, description: `${description} Free daily, endless and practice modes.`, canonical: home, ...picture },
+    { path: `${home}/daily`, title: `Daily ${name} Lyrics Game | Lyrik`, description: `${description} Five new songs every day, the same for everyone.`, canonical: `${home}/daily`, ...picture },
+    { path: `${home}/run`, title: `Endless ${name} Lyrics Game | Lyrik`, description, canonical: home, ...picture },
+    { path: `${home}/practice`, title: `${name} Lyrics Practice | Lyrik`, description, canonical: home, ...picture },
   ];
 });
 

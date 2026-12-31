@@ -9,9 +9,11 @@ import { readLastCatalogue, recordLastCatalogue } from "./game/stats";
 import { Header } from "./components/Header/Header";
 import { StatsModal } from "./components/StatsModal/StatsModal";
 import { HowToPlay } from "./components/HowToPlay/HowToPlay";
+import { SharedResult } from "./components/SharedResult/SharedResult";
 import { CatalogueHub } from "./screens/CatalogueHub/CatalogueHub";
 import { ModeHub } from "./screens/ModeHub/ModeHub";
 import { Play } from "./screens/Play/Play";
+import { readHash } from "./account/dexo-results.js";
 import { titleFor } from "./data/pages";
 import { load, save } from "./lib/storage";
 import styles from "./App.module.css";
@@ -24,10 +26,14 @@ export function App() {
   // Set by whichever catalogue route is mounted, so the chrome can follow it.
   const [catalogue, setCatalogue] = useState<CatalogueDef | null>(null);
 
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
     document.title = titleFor(pathname);
   }, [pathname]);
+
+  // Somebody else's result, from a link. Shown before anything else.
+  const linked = useMemo(() => readHash(hash), [hash]);
+  const shared = linked?.game === "lyrik" && linked.catalogue === catalogue?.id ? linked : null;
 
   const closeHelp = useCallback(() => {
     setHelp(false);
@@ -71,7 +77,8 @@ export function App() {
       {catalogue && (
         <StatsModal open={stats} onClose={() => setStats(false)} catalogue={catalogue} />
       )}
-      <HowToPlay open={help} onClose={closeHelp} catalogue={catalogue} />
+      {catalogue && <SharedResult result={shared} catalogue={catalogue} />}
+      <HowToPlay open={help && !linked} onClose={closeHelp} catalogue={catalogue} />
     </div>
   );
 }
